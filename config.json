@@ -125,44 +125,25 @@
       "date": "2026-04-05",
       "source": "easter_sunday",
       "mode": "random",
-      "interval_minutes": 60
+      "interval_minutes": 180
     },
 
     {
-      "_comment": "Christmas Sundays 2026 — listed individually because the scheduler can't combine weekday + date range. Update these each year.",
-      "name": "sunday-christmas-nov29",
-      "date": "2026-11-29",
+      "_comment": "Christmas",
+      "name": "sunday-christmas",
+      "date_range": {"start": "12-24", "end": "12-25"},
       "source": "sunday_christmas",
       "mode": "random",
-      "interval_minutes": 60
+      "interval_minutes": 120
     },
     {
-      "name": "sunday-christmas-dec06",
-      "date": "2026-12-06",
+      "_comment": "Sundays during the Christmas season, annual",
+      "name": "sunday-christmas",
+      "date_range": {"start": "11-29", "end": "12-31"},
+      "weekdays": ["sunday"],
       "source": "sunday_christmas",
       "mode": "random",
-      "interval_minutes": 60
-    },
-    {
-      "name": "sunday-christmas-dec13",
-      "date": "2026-12-13",
-      "source": "sunday_christmas",
-      "mode": "random",
-      "interval_minutes": 60
-    },
-    {
-      "name": "sunday-christmas-dec20",
-      "date": "2026-12-20",
-      "source": "sunday_christmas",
-      "mode": "random",
-      "interval_minutes": 60
-    },
-    {
-      "name": "sunday-christmas-dec27",
-      "date": "2026-12-27",
-      "source": "sunday_christmas",
-      "mode": "random",
-      "interval_minutes": 60
+      "interval_minutes": 360
     },
 
     {
@@ -220,7 +201,7 @@
     },
 
     {
-      "_comment": "Christmas season — Nov 29 through Dec 31. Sundays in this range are handled by the sunday-christmas rules above.",
+      "_comment": "Christmas season — Nov 29 through Dec 31. Sundays in this range are handled by the sunday-christmas rule above.",
       "name": "christmas",
       "date_range": {"start": "11-29", "end": "12-31"},
       "source": "christmas",
@@ -236,14 +217,12 @@
       "mode": "random",
       "interval_minutes": 60
     },
-
-
     {
       "_comment": "Default — used whenever no other rule matches",
       "name": "default",
       "source": "my_photos",
       "mode": "random",
-      "interval_minutes": 60
+      "interval_minutes": 720
     }
   ]
 }

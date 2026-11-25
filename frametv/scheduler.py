@@ -42,16 +42,21 @@ def _match_time_window(rule: dict, now: datetime) -> bool:
     return False
 
 
+_CONDITION_MATCHERS = {
+    "date": _match_date,
+    "date_range": _match_date_range,
+    "weekdays": _match_weekdays,
+    "time_window": _match_time_window,
+}
+
+
 def _matches(rule: dict, now: datetime) -> bool:
-    if rule.get("date"):
-        return _match_date(rule, now)
-    if rule.get("date_range"):
-        return _match_date_range(rule, now)
-    if rule.get("weekdays"):
-        return _match_weekdays(rule, now)
-    if rule.get("time_window"):
-        return _match_time_window(rule, now)
-    return True  # default rule
+    # All conditions present on a rule must match; a rule with none is the default.
+    return all(
+        matcher(rule, now)
+        for key, matcher in _CONDITION_MATCHERS.items()
+        if rule.get(key)
+    )
 
 
 def evaluate_active_rule(schedules: list[dict], now: datetime) -> dict:
@@ -75,6 +80,6 @@ def find_default_rule(schedules: list[dict]) -> dict | None:
     Returns None if no unconditional rule exists.
     """
     for rule in schedules:
-        if not any(rule.get(k) for k in ("date", "date_range", "weekdays", "time_window")):
+        if not any(rule.get(k) for k in _CONDITION_MATCHERS):
             return rule
     return None

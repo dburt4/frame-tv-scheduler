@@ -21,6 +21,8 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from frametv import state as state_mod
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
@@ -89,7 +91,11 @@ async def _rotate_with_fallback(active_rule, default_rule, sources, sources_cfg,
 
     log.info("Falling back to default rule '%s' (source: %s)", default_rule["name"], fallback_source)
     fallback_cfg = sources_cfg.get(fallback_source, {})
-    return await uploader_mod.rotate_art(default_rule, sources[fallback_source], tv, state, fallback_cfg)
+    ok = await uploader_mod.rotate_art(default_rule, sources[fallback_source], tv, state, fallback_cfg)
+    if ok:
+        # Otherwise the active rule never records a change and rotates on every run.
+        state_mod.record_change(state, active_rule["name"], active_rule["name"])
+    return ok
 
 
 async def main(config_path: str, skip_cache: bool = False) -> None:
@@ -112,7 +118,6 @@ async def main(config_path: str, skip_cache: bool = False) -> None:
     state_path = config.get("state_file", "./data/state.json")
     nasa_api_key = config.get("nasa_api_key", "DEMO_KEY")
 
-    from frametv import state as state_mod
     from frametv.scheduler import evaluate_active_rule, find_default_rule
     from frametv.tv import TVWrapper
     from frametv import expiry as expiry_mod

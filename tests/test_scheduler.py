@@ -123,3 +123,27 @@ def test_multiple_conditions_first_match_wins():
     assert evaluate_active_rule(schedules, _dt(2025, 6, 5))["name"] == "narrow"
     # June 15 — only broad matches
     assert evaluate_active_rule(schedules, _dt(2025, 6, 15))["name"] == "broad"
+
+
+@pytest.mark.parametrize(
+    "conditions, now, expected",
+    [
+        # 2026-12-06 is a Sunday, 2026-12-07 is a Monday, 2026-11-22 is a Sunday
+        ({"date_range": {"start": "11-29", "end": "12-31"}, "weekdays": ["sunday"]}, _dt(2026, 12, 6), "combined"),
+        ({"date_range": {"start": "11-29", "end": "12-31"}, "weekdays": ["sunday"]}, _dt(2026, 12, 7), "default"),
+        ({"date_range": {"start": "11-29", "end": "12-31"}, "weekdays": ["sunday"]}, _dt(2026, 11, 22), "default"),
+        # year-wrap range: 2027-01-03 is a Sunday, 2027-01-10 is a Sunday outside the range
+        ({"date_range": {"start": "12-15", "end": "01-05"}, "weekdays": ["sunday"]}, _dt(2027, 1, 3), "combined"),
+        ({"date_range": {"start": "12-15", "end": "01-05"}, "weekdays": ["sunday"]}, _dt(2027, 1, 10), "default"),
+        # 2025-06-07 is a Saturday, 2025-06-09 is a Monday
+        ({"weekdays": ["saturday"], "time_window": {"start": "06:00", "end": "09:00"}}, _dt(2025, 6, 7, 7, 0), "combined"),
+        ({"weekdays": ["saturday"], "time_window": {"start": "06:00", "end": "09:00"}}, _dt(2025, 6, 7, 12, 0), "default"),
+        ({"weekdays": ["saturday"], "time_window": {"start": "06:00", "end": "09:00"}}, _dt(2025, 6, 9, 7, 0), "default"),
+    ],
+)
+def test_combined_conditions_must_all_match(conditions, now, expected):
+    schedules = [
+        {"name": "combined", **conditions, "source": "s", "mode": "random", "interval_minutes": 60},
+        {"name": "default", "source": "d", "mode": "random", "interval_minutes": 60},
+    ]
+    assert evaluate_active_rule(schedules, now)["name"] == expected

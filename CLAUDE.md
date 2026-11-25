@@ -51,7 +51,7 @@ No linter is configured — no flake8, mypy, or black setup exists.
 
 ## Key Concepts
 
-**Schedule rules**: Ordered list in `config.json`. First matching rule wins. Conditions include `date` (YYYY-MM-DD or MM-DD for annual), `date_range` (supports year-wrap), `weekdays`, `time_window`. A rule with no conditions is the default/fallback.
+**Schedule rules**: Ordered list in `config.json`. First matching rule wins. Conditions include `date` (YYYY-MM-DD or MM-DD for annual), `date_range` (supports year-wrap), `weekdays`, `time_window`. Conditions can be combined on one rule (e.g. `date_range` + `weekdays`); all must match. A rule with no conditions is the default/fallback.
 
 **Deduplication**: Images are hashed (SHA256) before upload; if the TV already has the content, it selects the existing one rather than re-uploading.
 
