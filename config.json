@@ -129,8 +129,8 @@
     },
 
     {
-      "_comment": "Christmas",
-      "name": "sunday-christmas",
+      "_comment": "Christmas Day",
+      "name": "christmas-day",
       "date_range": {"start": "12-24", "end": "12-25"},
       "source": "sunday_christmas",
       "mode": "random",
@@ -206,7 +206,7 @@
       "date_range": {"start": "11-29", "end": "12-31"},
       "source": "christmas",
       "mode": "random",
-      "interval_minutes": 90
+      "interval_minutes": 720
     },
 
     {
@@ -215,7 +215,7 @@
       "weekdays": ["sunday"],
       "source": "sunday",
       "mode": "random",
-      "interval_minutes": 60
+      "interval_minutes": 360
     },
     {
       "_comment": "Default — used whenever no other rule matches",
